@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 import { execSync } from "child_process";
 import * as dotenv from "dotenv";
+import { isBetaEndActive } from "./src/lib/utils/beta-end-mode";
 
 if (!process.env.CI) {
   dotenv.config({ path: ".env" });
@@ -45,6 +46,14 @@ process.env.PORT = String(PORT);
 const baseURL = `http://localhost:${PORT}`;
 
 /**
+ * ベータ終了の前後で、確かめる振る舞いが入れ替わる（src/lib/utils/beta-end-mode.ts）。
+ * 終了後は全ページが /beta-ended に集まるので、終了前の画面の流れ（beta-active/）は
+ * 本番で辿れない。終了後は beta-ended/ で終了の振る舞いを確かめ、
+ * BETA_END_AT を次のシーズンへ動かせば beta-active/ が自動で戻る。
+ */
+const BETA_ENDED = isBetaEndActive();
+
+/**
  * Playwrightの設定
  * https://playwright.dev/docs/test-configuration
  */
@@ -77,6 +86,7 @@ export default defineConfig({
     {
       name: "mobile-chrome",
       use: { ...devices["Pixel 5"] },
+      testIgnore: BETA_ENDED ? ["**/beta-active/**"] : ["**/beta-ended/**"],
     },
   ],
 

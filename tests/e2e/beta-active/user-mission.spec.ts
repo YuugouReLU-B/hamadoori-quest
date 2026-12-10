@@ -1,4 +1,4 @@
-import { assertAuthState, expect, test } from "../e2e-test-helpers";
+import { assertAuthState, expect, test } from "../../e2e-test-helpers";
 
 /** supabase/seed.sql の成果物不要ミッション。達成・取消の往復に使う */
 const SEED_MISSION_SLUG = "seed-cleanup";
