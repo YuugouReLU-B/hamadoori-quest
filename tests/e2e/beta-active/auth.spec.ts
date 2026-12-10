@@ -1,4 +1,4 @@
-import { expect, test } from "../e2e-test-helpers";
+import { expect, test } from "../../e2e-test-helpers";
 
 test.describe("認証フロー (トップページに一本化)", () => {
   // 各テストの前に実行
