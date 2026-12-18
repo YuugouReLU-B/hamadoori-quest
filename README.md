@@ -45,7 +45,7 @@ DB・認証などの全体像は [プロジェクト概要](docs/プロジェク
 
 ## 必要な環境
 
-- Node.js 20.9 以上（22 推奨）
+- Node.js 22 以上
 - pnpm 9（`corepack enable` で `package.json` の `packageManager` に合わせて使えます）
 - Docker
 - Supabase CLI（`brew install supabase/tap/supabase`）
