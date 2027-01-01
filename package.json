@@ -57,7 +57,7 @@
     "csv-stringify": "^6.9.0",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
-    "js-yaml": "^4.3.2",
+    "js-yaml": "^4.3.3",
     "jsqr": "^1.4.0",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
@@ -111,7 +111,8 @@
     "overrides": {
       "@supabase/auth-js@<2.70.0": "2.70.0",
       "ws@>=8.0.0 <8.23.0": "^8.23.2",
-      "cross-spawn@>=7.0.0 <7.1.2": "^7.1.2"
+      "cross-spawn@>=7.0.0 <7.1.2": "^7.1.2",
+      "js-yaml@>=3.0.0 <3.15.3": "^3.15.3"
     }
   }
 }
